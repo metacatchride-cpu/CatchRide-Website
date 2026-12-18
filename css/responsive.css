@@ -1,0 +1,7 @@
+/* Mobile safeguards */
+html,body{overflow-x:hidden}
+img,svg,video{max-width:100%}
+@media(max-width:640px){
+  .vehicle-img{aspect-ratio:8/5}
+  dialog{max-height:92vh}
+}

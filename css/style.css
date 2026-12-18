@@ -1,0 +1,34 @@
+/* CatchRide base styles. Palette: forest #17312c, deep #0f221e, amber #ec9a31, cream #fcefd9 */
+:root{--forest:#17312c;--deep:#0f221e;--amber:#ec9a31;--cream:#fcefd9}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--forest);background:#fff}
+.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500}
+.grain{position:relative}
+.grain::after{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:9999px;font-weight:700;padding:.9rem 1.7rem;transition:transform .25s,box-shadow .25s,filter .25s;cursor:pointer;text-align:center}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn-amber{background:var(--amber);color:var(--forest);box-shadow:0 10px 26px -10px rgba(236,154,49,.7)}
+.btn-forest{background:var(--forest);color:#fff}
+.btn-ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--forest)}
+.btn-line{border:1px solid rgba(23,49,44,.25);color:var(--forest)}
+.btn-line:hover{background:var(--forest);color:#fff}
+.skip{position:absolute;left:-999px;top:0;background:var(--amber);color:var(--forest);padding:.75rem 1rem;z-index:100;font-weight:700}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.fld{width:100%;border-radius:1rem;background:#fff;color:var(--forest);padding:.85rem 1rem;border:1px solid transparent;margin-top:.25rem}
+.fld:focus,.step:focus-within{outline:none;border-color:var(--amber);box-shadow:0 0 0 4px rgba(236,154,49,.25)}
+.step{border:1px solid transparent}
+input[type=number]{-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(180deg)}
+.chev{transition:transform .2s}
+.g1{background:linear-gradient(135deg,#fcefd9,#f5c27a 60%,#ec9a31);color:#17312c}
+.g2{background:linear-gradient(135deg,#3a6a5e,#17312c);color:#fcefd9}
+.g3{background:linear-gradient(135deg,#f5b25a,#c9741a);color:#17312c}
+.g4{background:linear-gradient(135deg,#17312c,#0f221e 55%,#8a5a1c);color:#ec9a31}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.btn,.lift,.chev{transition:none}.btn:hover{transform:none}}

@@ -1,0 +1,23 @@
+/* Reusable components: vehicle cards, destination cards, dialog, selection bar, nav */
+.lift{transition:transform .3s,box-shadow .3s}
+.lift:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px rgba(23,49,44,.35)}
+.vehicle-img{display:flex;align-items:center;justify-content:center;aspect-ratio:8/5;width:100%;background:#fff;border-bottom:1px solid rgba(23,49,44,.1);overflow:hidden}
+.vehicle-img img{display:block;width:100%;height:100%;object-fit:contain}
+.vehicle-ph{background:repeating-linear-gradient(135deg,#fcefd9 0 12px,#f8e5c6 12px 24px);color:rgba(23,49,44,.55);flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600}
+.chip{display:inline-flex;align-items:center;border-radius:9999px;background:var(--cream);padding:.2rem .65rem;font-size:.75rem;font-weight:600}
+dialog{border:0}
+dialog::backdrop{background:rgba(15,34,30,.75)}
+.dest{position:relative;border-radius:1.25rem;background:#fff;border:1px solid rgba(23,49,44,.1);overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .2s;text-align:left;width:100%}
+.dest:hover{transform:translateY(-3px);box-shadow:0 20px 40px -22px rgba(23,49,44,.4)}
+.dest .vis{height:84px;display:grid;place-items:center;background-size:cover;background-position:center}
+.dest .add{position:absolute;top:.6rem;right:.6rem;width:2rem;height:2rem;border-radius:9999px;background:#fff;color:var(--forest);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.dest .c{display:none}
+.dest.sel{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}
+.dest.sel .p{display:none}.dest.sel .c{display:block}.dest.sel .add{background:var(--amber)}
+.ev{scrollbar-width:none}.ev::-webkit-scrollbar{display:none}
+#bar{transition:transform .35s,opacity .35s}
+.nav-link{position:relative}
+.nav-link[aria-current=page]{color:var(--amber)}
+.nav-link[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--amber)}
+.form-error{color:#9b2c1a;font-size:.85rem;font-weight:600}
+@media(prefers-reduced-motion:reduce){.dest,#bar{transition:none}}
