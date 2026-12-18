@@ -1,0 +1,71 @@
+/* Reusable components: vehicle cards, destination cards, dialog, selection bar, nav */
+.lift{transition:transform .3s,box-shadow .3s}
+.lift:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px rgba(23,49,44,.35)}
+.vehicle-img{display:flex;align-items:center;justify-content:center;aspect-ratio:8/5;width:100%;background:#fff;border-bottom:1px solid rgba(23,49,44,.1);overflow:hidden}
+.vehicle-img img{display:block;width:100%;height:100%;object-fit:contain}
+.vehicle-ph{background:repeating-linear-gradient(135deg,#fcefd9 0 12px,#f8e5c6 12px 24px);color:rgba(23,49,44,.55);flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600}
+.chip{display:inline-flex;align-items:center;border-radius:9999px;background:var(--cream);padding:.2rem .65rem;font-size:.75rem;font-weight:600}
+dialog{border:0}
+dialog::backdrop{background:rgba(15,34,30,.75)}
+.dest{position:relative;border-radius:1.25rem;background:#fff;border:1px solid rgba(23,49,44,.1);overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .2s;text-align:left;width:100%}
+.dest:hover{transform:translateY(-3px);box-shadow:0 20px 40px -22px rgba(23,49,44,.4)}
+.dest .vis{height:84px;display:grid;place-items:center;background-size:cover;background-position:center}
+.dest .add{position:absolute;top:.6rem;right:.6rem;width:2rem;height:2rem;border-radius:9999px;background:#fff;color:var(--forest);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.dest .c{display:none}
+.dest.sel{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}
+.dest.sel .p{display:none}.dest.sel .c{display:block}.dest.sel .add{background:var(--amber)}
+.ev{scrollbar-width:none}.ev::-webkit-scrollbar{display:none}
+#bar{transition:transform .35s,opacity .35s}
+.nav-link{position:relative}
+.nav-link[aria-current=page]{color:var(--amber)}
+.nav-link[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--amber)}
+.form-error{color:#9b2c1a;font-size:.85rem;font-weight:600}
+@media(prefers-reduced-motion:reduce){.dest,#bar{transition:none}}
+
+/* ---------- Fleet catalogue: sideways (horizontal) cards ---------- */
+.vgrid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr))}
+.vcard{display:flex;min-width:0;background:#fff;border:1px solid rgba(23,49,44,.1);border-radius:1rem;overflow:hidden}
+.vcard .vehicle-img{position:relative;flex:0 0 clamp(7.5rem,38%,16rem);width:auto;aspect-ratio:auto;min-height:11rem;border-bottom:0;border-right:1px solid rgba(23,49,44,.1)}
+.vcard .vehicle-img img{position:absolute;inset:0}
+.vcard .vbody{flex:1;min-width:0;display:flex;flex-direction:column;padding:1rem 1.1rem}
+.vcard .vact{margin-top:auto;padding-top:.9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem}
+.vcard .vact .btn{padding:.65rem 1.1rem;font-size:.9rem}
+.p10{margin-top:.35rem;display:inline-block;max-width:100%;border-radius:.6rem;background:var(--cream);padding:.3rem .6rem;font-size:.76rem;line-height:1.25}
+.p10 b{font-weight:800}
+@media(max-width:22.5rem){
+  .vcard{flex-direction:column}
+  .vcard .vehicle-img{flex:none;aspect-ratio:8/5;min-height:0;border-right:0;border-bottom:1px solid rgba(23,49,44,.1)}
+}
+
+/* ---------- Tours: big destination cards (photo slot + text overlay) ---------- */
+.dgrid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))}
+.dcat{container-type:inline-size}
+@container (min-width:44rem){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:76rem){.dgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dest-lg{--scrim:linear-gradient(to top,rgba(15,34,30,.92) 0%,rgba(15,34,30,.5) 40%,rgba(15,34,30,.06) 78%);--grad:linear-gradient(135deg,#3a6a5e,#17312c);
+  display:flex;align-items:flex-end;min-height:clamp(17rem,28vw,22rem);color:#fff;border:0;background-color:#17312c;background-size:cover;background-position:center}
+.dest-lg.dc0{--grad:linear-gradient(135deg,#f5c27a,#ec9a31 55%,#8a5a1c)}
+.dest-lg.dc1{--grad:linear-gradient(135deg,#3a6a5e,#17312c)}
+.dest-lg.dc2{--grad:linear-gradient(135deg,#f5b25a,#c9741a 60%,#6b3d0c)}
+.dest-lg.dc3{--grad:linear-gradient(135deg,#17312c,#0f221e 55%,#8a5a1c)}
+.dest-lg .dbody{width:100%;padding:1.25rem 1.25rem 1.4rem}
+.dest-lg .dtag{display:inline-block;border-radius:9999px;background:var(--amber);color:var(--forest);padding:.15rem .65rem;font-size:.7rem;font-weight:800}
+.dest-lg h4{margin-top:.55rem;font-size:1.35rem;font-weight:800;line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.dest-lg .dloc{margin-top:.25rem;display:flex;align-items:center;gap:.3rem;font-size:.8rem;opacity:.85}
+.dest-lg .ddesc{margin-top:.5rem;font-size:.9rem;line-height:1.35;opacity:.92}
+.dest-lg:hover{box-shadow:0 20px 40px -22px rgba(23,49,44,.6)}
+.dest-lg.sel{border:0;box-shadow:0 0 0 3px var(--amber)}
+.ev-card{width:clamp(17rem,80vw,20rem)}
+
+/* ---------- Tours hero: language badges, deliberately uneven ---------- */
+.lang-cloud{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.6rem 1.5rem;padding:1.5rem .5rem}
+.lang{display:inline-flex;align-items:center;gap:.65em;border-radius:9999px;padding:.4em 1.1em .4em .4em;font-weight:800;line-height:1;white-space:nowrap;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);transition:transform .3s}
+.lang .g{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:9999px;background:var(--amber);color:var(--forest);font-style:normal;font-size:.62em;font-weight:800}
+.lang:hover{transform:scale(1.06) rotate(0deg)!important}
+.lang.l1{font-size:1.9rem;transform:translate(-.4rem,.5rem) rotate(-4deg)}
+.lang.l2{font-size:1.15rem;transform:translate(.9rem,-.4rem) rotate(3deg);background:var(--cream);color:var(--forest);border-color:transparent}
+.lang.l3{font-size:1.4rem;transform:translate(.2rem,.9rem) rotate(-2deg)}
+.lang.l4{font-size:2.15rem;transform:translate(.8rem,.3rem) rotate(5deg);background:var(--amber);color:var(--forest);border-color:transparent}
+.lang.l4 .g{background:var(--forest);color:var(--amber)}
+.lang.l5{font-size:1.25rem;transform:translate(-.5rem,-.5rem) rotate(-5deg)}
+@media(prefers-reduced-motion:reduce){.lang{transition:none}}

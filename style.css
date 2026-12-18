@@ -1,0 +1,55 @@
+/* CatchRide base styles. Palette: forest #17312c, deep #0f221e, amber #ec9a31, cream #fcefd9 */
+:root{--forest:#17312c;--deep:#0f221e;--amber:#ec9a31;--cream:#fcefd9}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--forest);background:#fff}
+.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500}
+.grain{position:relative}
+.grain::after{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:9999px;font-weight:700;padding:.9rem 1.7rem;transition:transform .25s,box-shadow .25s,filter .25s;cursor:pointer;text-align:center}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn-amber{background:var(--amber);color:var(--forest);box-shadow:0 10px 26px -10px rgba(236,154,49,.7)}
+.btn-forest{background:var(--forest);color:#fff}
+.btn-ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--forest)}
+.btn-line{border:1px solid rgba(23,49,44,.25);color:var(--forest)}
+.btn-line:hover{background:var(--forest);color:#fff}
+.skip{position:absolute;left:-999px;top:0;background:var(--amber);color:var(--forest);padding:.75rem 1rem;z-index:100;font-weight:700}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.fld{width:100%;border-radius:1rem;background:#fff;color:var(--forest);padding:.85rem 1rem;border:1px solid transparent;margin-top:.25rem}
+.fld:focus,.step:focus-within{outline:none;border-color:var(--amber);box-shadow:0 0 0 4px rgba(236,154,49,.25)}
+.step{border:1px solid transparent}
+input[type=number]{-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(180deg)}
+.chev{transition:transform .2s}
+.g1{background:linear-gradient(135deg,#fcefd9,#f5c27a 60%,#ec9a31);color:#17312c}
+.g2{background:linear-gradient(135deg,#3a6a5e,#17312c);color:#fcefd9}
+.g3{background:linear-gradient(135deg,#f5b25a,#c9741a);color:#17312c}
+.g4{background:linear-gradient(135deg,#17312c,#0f221e 55%,#8a5a1c);color:#ec9a31}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.btn,.lift,.chev{transition:none}.btn:hover{transform:none}}
+
+/* ---------- Fluid layout: sizes scale with the screen instead of jumping at fixed widths ---------- */
+.wrap{width:100%;max-width:min(100%,96rem);margin-inline:auto;padding-inline:clamp(1rem,4vw,3rem)}
+.wrap-3xl{max-width:min(100%,52rem)}
+.wrap-4xl{max-width:min(100%,60rem)}
+.wrap-xl{max-width:min(100%,40rem)}
+.sec-lg{padding-block:clamp(3rem,2rem + 4vw,5rem)}
+.sec-md{padding-block:clamp(2.5rem,1.6rem + 3.4vw,4rem)}
+.sec-hero{padding-block:clamp(3rem,1.5rem + 6vw,7rem)}
+.fl-h1{font-size:clamp(2.25rem,1.35rem + 3.9vw,3.75rem);line-height:1.08}
+.fl-h2{font-size:clamp(1.875rem,1.25rem + 2.8vw,3rem)}
+.fl-h3{font-size:clamp(1.875rem,1.45rem + 1.9vw,2.25rem)}
+.fl-h4{font-size:clamp(1.5rem,1.05rem + 2vw,2.25rem)}
+.fl-h5{font-size:clamp(1.5rem,1.2rem + 1.3vw,1.875rem)}
+h1,h2,h3,h4{overflow-wrap:break-word}
+/* auto-fit grids: as many columns as fit, never fixed counts */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min,16rem)),1fr))}
+.fg-2{--min:22rem}.fg-2l{--min:26rem}.fg-3{--min:17rem}.fg-4{--min:14rem}.fg-4s{--min:10rem}.fg-5{--min:11rem}
+.fgrid>*{min-width:0}
+.split-aside{display:grid}
+@media(min-width:64rem){.split-aside{grid-template-columns:minmax(0,1fr) minmax(15rem,20%)}}
